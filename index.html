@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أرشيف السينما — مباشر</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6efe4,#120d10);--ink:light-dark(#1b1416,#f3ebe0);--mute:light-dark(#6b5d58,#b3a59b);
+--panel:light-dark(#fffaf2,#1d151a);--line:light-dark(#e2d5c4,#33262d);
+--red:light-dark(#a3122a,#e2384f);--velvet:#5a0c1c;--gold:light-dark(#8a5a00,#e6b453)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;line-height:1.1;margin:0}
+a{color:inherit}button,select,input{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+header{background:var(--velvet);color:#f7eee2}
+header .wrap{display:grid;gap:18px;padding-top:24px;padding-bottom:22px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-family:"Reem Kufi";font-size:20px}
+header h1{font-size:clamp(30px,5vw,48px)}
+.sbox{display:flex;gap:8px;flex-wrap:wrap}
+.sbox input,.sbox select{min-height:52px;border-radius:12px;border:0;background:#fff8ee;color:#1b1416;padding:0 16px;font-size:17px}
+.sbox input{flex:1 1 260px}
+.sbox input:focus,.sbox select:focus{outline:3px solid #e6b453}
+.hbtn{min-height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#f7eee2;padding:0 14px;cursor:pointer}
+.kts{display:flex;gap:6px}.kt{min-height:46px;padding:0 22px;border-radius:24px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#f7eee2;font-family:"Reem Kufi";font-size:18px;cursor:pointer}.kt.on{background:#f7eee2;color:#5a0c1c}.kt:focus-visible{outline:3px solid #e6b453}
+.x{z-index:3}
+.strip{display:flex;gap:10px;overflow-x:auto;padding:12px 18px 16px;margin-inline:-18px;background:#1a0a0f;border-block:10px dotted rgba(0,0,0,.45);scroll-snap-type:x mandatory}
+.strip .pcard{flex:none;width:120px;scroll-snap-align:start}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:8px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px;align-items:center}
+select,.btn{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:0 12px;font-size:16px;cursor:pointer}
+.btn.on{background:var(--red);border-color:var(--red);color:#fff}
+.btn:focus-visible,select:focus-visible{outline:3px solid var(--gold)}
+.gw{flex-wrap:nowrap!important;padding-top:0!important;font-size:13px;color:var(--mute)}
+.gw>span{flex:none}
+.gch{flex:1 1 0;overflow-x:auto;display:flex;gap:6px;padding-bottom:4px}
+.gch .btn{flex:none;min-height:38px;font-size:14px;border-radius:20px}
+@media(max-width:600px){.gw>span{display:none}}
+main .wrap{padding-top:18px;padding-bottom:40px}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mute);font-size:14px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.pcard{border:0;background:none;padding:0;text-align:start;cursor:pointer}
+.pimg{aspect-ratio:2/3;border-radius:8px;overflow:hidden;background:linear-gradient(160deg,#6b2340,#120a0d);display:grid;place-items:center;color:#fff;font-family:"Reem Kufi";padding:8px;text-align:center}
+.pimg img{width:100%;height:100%;object-fit:cover;display:block}
+.pcard h3{font:600 15px/1.35 "IBM Plex Sans Arabic";margin-top:8px;unicode-bidi:plaintext}
+.pcard p{margin:2px 0 0;font-size:13px;color:var(--mute)}
+.pcard:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+.rate{color:var(--gold);font-weight:600}
+.more{display:block;margin:26px auto 0;padding:0 26px}
+.note{padding:50px 0;text-align:center;color:var(--mute)}
+dialog{border:0;padding:0;width:min(1000px,100%);max-height:94vh;border-radius:16px;background:var(--panel);color:var(--ink)}
+dialog::backdrop{background:rgba(10,4,6,.75)}
+.bd{height:220px;background:#1a0a0f center/cover;position:relative}
+.bd::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,var(--panel))}
+.dh{display:grid;grid-template-columns:190px minmax(0,1fr);gap:22px;padding:0 22px 18px;margin-top:-120px;position:relative;z-index:1}
+.dh h2{font-size:clamp(26px,4vw,40px);unicode-bidi:plaintext}
+.orig{color:var(--mute);margin:4px 0;unicode-bidi:plaintext}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chips span{border:1px solid var(--line);border-radius:20px;padding:2px 10px;font-size:13px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin:14px 0}
+.facts div{border-top:2px solid var(--red);padding-top:6px;font-size:13px;color:var(--mute)}
+.facts b{display:block;font-size:19px;color:var(--ink);font-family:"Reem Kufi"}
+.sec{padding:0 22px 22px}
+.sec h3{font-size:18px;margin:6px 0 10px}
+.cast{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px}
+.cast button{flex:none;width:92px;border:0;background:none;padding:0;cursor:pointer;text-align:center;font-size:12px}
+.cast .ph{width:92px;aspect-ratio:2/3;border-radius:8px;overflow:hidden;background:var(--line)}
+.cast img{width:100%;height:100%;object-fit:cover}
+.cast b{display:block;font-size:13px;margin-top:4px}
+.cast small{color:var(--mute)}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.links h4{margin:0 0 6px;font-size:13px;color:var(--mute);font-weight:600}
+.links a{display:flex;align-items:center;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;text-decoration:none;font-size:15px}
+.links a:hover{border-color:var(--red);color:var(--red)}
+.prov{display:flex;gap:8px;flex-wrap:wrap}
+.prov img{width:44px;height:44px;border-radius:10px}
+.sim{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}
+.sim .pcard{width:115px;flex:none}
+.x{position:absolute;inset-inline-start:12px;top:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:#fff;font-size:22px;cursor:pointer}
+.keybox{max-width:560px;margin:40px auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.keybox input{width:100%;min-height:48px;border-radius:10px;border:1px solid var(--line);padding:0 12px;font-size:16px;direction:ltr;background:var(--bg)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding:20px 0 40px}
+@media(max-width:640px){.dh{grid-template-columns:110px minmax(0,1fr);gap:14px;padding:0 16px 14px;margin-top:-80px}.bd{height:150px}.grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top"><div class="logo">▶ أرشيف السينما — مباشر من TMDB</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="hbtn" id="trk">Trakt</button><button class="hbtn" id="mylist">قائمتي (<span id="mlc">0</span>)</button><button class="hbtn" id="chkey">المفتاح</button></div></div>
+  <h1>ابحث في كل أفلام ومسلسلات TMDB، محدّثة لحظيًا</h1>
+  <div class="kts" role="tablist"><button type="button" class="kt on" data-k="movie" role="tab" aria-selected="true">أفلام</button><button type="button" class="kt" data-k="tv" role="tab" aria-selected="false">مسلسلات</button></div>
+  <form class="sbox" id="sf">
+    <select id="mode" aria-label="نوع البحث"><option value="movie">اسم العمل</option><option value="person">اسم ممثل أو مخرج</option></select>
+    <input id="q" type="search" placeholder="اكتب بالعربي أو بالإنجليزي…" autocomplete="off" aria-label="بحث">
+  </form>
+  <div class="strip" id="strip" aria-label="الرائج هذا الأسبوع"></div>
+</div></header>
+<nav>
+  <div class="wrap">
+    <select id="fl" aria-label="اللغة الأصلية"><option value="">كل اللغات</option></select>
+    <select id="fy" aria-label="السنة"><option value="">كل السنوات</option></select>
+    <select id="fr" aria-label="أقل تقييم"><option value="">أي تقييم</option><option value="6">٦+</option><option value="7">٧+</option><option value="8">٨+</option></select>
+    <select id="fv" aria-label="أقل أصوات"><option value="0">أي عدد أصوات</option><option value="50">٥٠+ صوت</option><option value="500">٥٠٠+ صوت</option><option value="5000">٥٠٠٠+ صوت</option></select>
+    <select id="fs" aria-label="الترتيب"><option value="popularity.desc">الأشهر</option><option value="vote_average.desc">الأعلى تقييمًا</option><option value="vote_count.desc">الأكثر أصواتًا</option><option value="primary_release_date.desc">الأحدث</option><option value="primary_release_date.asc">الأقدم</option><option value="revenue.desc">الأعلى إيرادًا</option></select>
+    <button class="btn" id="fa" type="button">أفلام عربية</button>
+    <button class="btn" id="reset" type="button">مسح</button>
+  </div>
+  <div class="wrap gw"><span>التصنيفات (يظهر ما يجمعها كلها):</span><div class="gch" id="gch"></div></div>
+</nav>
+<main><div class="wrap">
+  <div class="keybox" id="keybox" hidden>
+    <h2 style="font-size:24px">أدخل مفتاح TMDB</h2>
+    <p style="color:var(--mute)">يُحفظ المفتاح في هذا المتصفح فقط ولا يُرسل إلا إلى api.themoviedb.org. تجده في حسابك: الإعدادات ← API ← API Key.</p>
+    <form id="kf"><input id="kin" placeholder="API Key (v3) أو Read Access Token" autocomplete="off" aria-label="المفتاح"><button class="btn on" style="margin-top:10px;width:100%">حفظ وبدء</button></form>
+    <p id="kerr" style="color:var(--red)"></p>
+  </div>
+  <div class="keybox" id="traktbox" hidden>
+    <h2 style="font-size:24px">ربط Trakt</h2>
+    <p style="color:var(--mute)">حسابك في MovieBoxPro مربوط بـ Trakt، فسجل مشاهدتك يظهر هنا. البيانات تُحفظ في هذا المتصفح فقط ولا تُرسل إلا إلى api.trakt.tv. تجد Client ID في developer.trakt.tv ← My Apps.</p>
+    <form id="tf">
+      <label style="display:block;margin-bottom:10px">Client ID<input id="tid" autocomplete="off"></label>
+      <label style="display:block">اسم المستخدم في Trakt (إذا ملفك عام)<input id="tuser" autocomplete="off"></label>
+      <button class="btn on" style="margin-top:10px;width:100%">حفظ وعرض سجلي</button>
+    </form>
+    <details style="margin-top:14px"><summary style="cursor:pointer">ملفك خاص؟ سجّل الدخول بدل اسم المستخدم</summary>
+      <p style="color:var(--mute);font-size:14px">ما يحتاج Client Secret. أضف هذا الرابط مرة وحدة في Redirect URIs في إعدادات تطبيقك على Trakt:</p>
+      <input id="tredir" readonly dir="ltr" aria-label="Redirect URI" onclick="this.select()">
+      <button class="btn" id="tlogin" type="button" style="margin-top:10px;width:100%">تسجيل الدخول في Trakt</button>
+      <p id="tcode" aria-live="polite"></p>
+    </details>
+    <button class="btn" id="tout" type="button" style="margin-top:10px">إلغاء الربط</button>
+    <p id="terr" style="color:var(--red)"></p>
+  </div>
+  <div class="meta" id="meta"></div>
+  <div class="grid" id="grid"></div>
+  <button class="btn more" id="more" hidden>عرض المزيد</button>
+</div></main>
+<footer><div class="wrap">This product uses the TMDB API but is not endorsed or certified by TMDB. البيانات والصور من themoviedb.org.</div></footer>
+<dialog id="dlg" aria-label="التفاصيل"><div style="position:relative" id="dbody"></div></dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const AR=n=>Number(n||0).toLocaleString('ar-EG');
+const IMG='https://image.tmdb.org/t/p/';
+const LA={en:'الإنجليزية',ar:'العربية',fr:'الفرنسية',es:'الإسبانية',de:'الألمانية',ja:'اليابانية',ko:'الكورية',hi:'الهندية',tr:'التركية',it:'الإيطالية',zh:'الصينية',cn:'الكانتونية',ru:'الروسية',pt:'البرتغالية',fa:'الفارسية',ta:'التاميلية',te:'التيلوغوية',ml:'المالايالامية',th:'التايلاندية',id:'الإندونيسية',sv:'السويدية',da:'الدنماركية',no:'النرويجية',pl:'البولندية',nl:'الهولندية',he:'العبرية',ur:'الأردية',bn:'البنغالية'};
+const st={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+let KEY=st.get('tmdb-key')||'';
+let K='movie';const TV=()=>K==='tv';const T=m=>m.title||m.name||'',OT=m=>m.original_title||m.original_name||'';const mkey=(k,id)=>k==='tv'?'tv:'+id:id;
+let seq=0,oseq=0,genres=[],gsel=new Set(),arOnly=false,myOnly=false,page=1,total=0,mode='discover',person=null,cur=null;
+let TR={};try{TR=JSON.parse(st.get('trakt-cfg')||'{}')}catch(e){}
+const saveTR=()=>st.set('trakt-cfg',JSON.stringify(TR));
+const trOK=()=>TR.id&&(TR.user||TR.tok);
+let traktOnly=false,tlist='watched',tItems=[],tShown=0;const tWatched={};
+let my=[];try{my=JSON.parse(st.get('cine-live-my')||'[]')}catch(e){}
+const saveMy=()=>{st.set('cine-live-my',JSON.stringify(my));$('#mlc').textContent=AR(my.length)};
+
+async function api(path,params={}){
+  const u=new URL('https://api.themoviedb.org/3'+path);
+  const p={language:'ar',...params};
+  const bearer=KEY.length>40;
+  if(!bearer)p.api_key=KEY;
+  for(const[k,v]of Object.entries(p))if(v!==''&&v!=null)u.searchParams.set(k,v);
+  const r=await fetch(u,{headers:bearer?{Authorization:'Bearer '+KEY}:{}});
+  if(r.status===401)throw new Error('KEY');
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  return r.json();
+}
+const poster=(m,w='w342')=>`<div class="pimg">${m.poster_path?`<img loading="lazy" alt="" src="${IMG+w+esc(m.poster_path)}">`:esc(T(m)||OT(m))}</div>`;
+const yr=m=>(m.release_date||m.first_air_date||'').slice(0,4);
+const card=(m,k=m.media_type||K,ex='')=>`<button class="pcard" data-k="${k==='tv'?'tv':'movie'}" data-id="${m.id}">${poster(m)}<h3>${esc(T(m)||OT(m))}</h3><p>${esc(yr(m)||'—')}${m.vote_count?` · <span class="rate">★ ${(+m.vote_average).toFixed(1)}</span>`:''}${ex}</p></button>`;
+
+async function start(){
+  if(!KEY){$('#keybox').hidden=false;return}
+  $('#keybox').hidden=true;
+  try{
+    const g=await api('/genre/'+K+'/list');genres=g.genres.slice();gsel.clear();
+    if(TV()&&!genres.some(x=>/رومان|Romance/i.test(x.name)))genres.push({id:-1,name:'رومانسي',kw:['romance','love','romantic comedy']});
+    genres.push({id:-2,name:'بالغين +18',kw:['softcore','erotic movie','erotic thriller','eroticism','sexploitation','pink film','erotica']});
+    $('#gch').innerHTML=genres.map(x=>`<button type="button" class="btn" data-g="${x.id}" aria-pressed="false">${esc(x.name)}</button>`).join('');
+    const t=await api('/trending/'+K+'/week');$('#strip').innerHTML=t.results.map(m=>card(m,K)).join('');
+    $('#fa').textContent=TV()?'مسلسلات عربية':'أفلام عربية';$('#fs').options[5].textContent=TV()?'الأكثر أصواتًا (بديل)':'الأعلى إيرادًا';
+    if($('#fl').options.length<2)$('#fl').innerHTML+=Object.entries(LA).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+    if($('#fy').options.length<2){for(let y=new Date().getFullYear()+1;y>=1900;y--)$('#fy').innerHTML+=`<option>${y}</option>`}
+    saveMy();if(trOK()&&!tWatched[K])loadWatched(K).catch(()=>{});run();
+  }catch(e){fail(e)}
+}
+function fail(e){
+  if(e.message==='KEY'){KEY='';try{localStorage.removeItem('tmdb-key')}catch(_){}$('#keybox').hidden=false;$('#kerr').textContent='المفتاح غير صحيح. تأكد منه وأعد إدخاله.';return}
+  $('#meta').textContent='تعذّر الاتصال بـ TMDB: '+e.message+' — تأكد من اتصال الإنترنت.';
+}
+function params(){
+  let sb=$('#fs').value;if(TV())sb=sb.replace('primary_release_date','first_air_date').replace('revenue.desc','vote_count.desc');
+  const p={sort_by:sb,include_adult:false,'vote_count.gte':$('#fv').value};
+  const real=[...gsel].filter(x=>x>0);if(real.length)p.with_genres=real.join(',');
+  const kws=[...gsel].filter(x=>x<0).map(x=>KW[x]).filter(Boolean);if(kws.length)p.with_keywords=kws.join(',');
+  const l=arOnly?'ar':$('#fl').value;if(l)p.with_original_language=l;
+  if($('#fy').value)p[TV()?'first_air_date_year':'primary_release_year']=$('#fy').value;
+  if($('#fr').value)p['vote_average.gte']=$('#fr').value;
+  if($('#fs').value==='vote_average.desc'&&+$('#fv').value<50)p['vote_count.gte']=50;
+  if(person)p.with_people=person.id;
+  return p;
+}
+const KW={};
+async function resolveKw(){for(const g of genres.filter(x=>x.id<0&&gsel.has(x.id)&&!KW[x.id])){const ids=[];for(const q of g.kw){try{const r=await api('/search/keyword',{query:q});const h=r.results.find(x=>x.name.toLowerCase()===q);if(h)ids.push(h.id)}catch(e){}}KW[g.id]=ids.join('|')}}
+async function run(){
+  page=1;seq++;$('#grid').innerHTML='';
+  if(traktOnly)return runTrakt();
+  await resolveKw();
+  if(myOnly){$('#more').hidden=true;$('#meta').textContent='قائمتي: '+AR(my.length)+' عمل (الفلاتر لا تُطبَّق على القائمة)';
+    const ms=await Promise.all(my.map(x=>{const tv=String(x).startsWith('tv:');return api(tv?'/tv/'+String(x).slice(3):'/movie/'+x).then(m=>card(m,tv?'tv':'movie')).catch(()=>null)}));$('#grid').innerHTML=ms.filter(Boolean).join('')||'<p class="note">القائمة فارغة.</p>';return}
+  const q=$('#q').value.trim();
+  mode=q&&$('#mode').value==='movie'&&!person?'search':'discover';
+  if(q&&$('#mode').value==='person'&&!person)return findPerson(q);
+  await load();
+}
+async function load(){
+  const my_=seq;
+  try{
+    const q=$('#q').value.trim();
+    let d;
+    if(person&&TV()){d=await api('/person/'+person.id+'/tv_credits');const seen=new Set();d.results=(d.cast||[]).concat(d.crew||[]).filter(m=>!seen.has(m.id)&&seen.add(m.id)).filter(m=>[...gsel].filter(g=>g>0).every(g=>(m.genre_ids||[]).includes(g))).sort((a,b)=>(b.first_air_date||'').localeCompare(a.first_air_date||''));d.total_results=d.results.length;d.total_pages=1}
+    else d=mode==='search'?await api('/search/'+K,{query:q,page,include_adult:false,[TV()?'first_air_date_year':'primary_release_year']:$('#fy').value}):await api('/discover/'+K,{...params(),page});
+    if(my_!==seq)return;
+    let res=d.results;
+    if(mode==='search'){ // apply genre/lang filters client-side on search results
+      const l=arOnly?'ar':$('#fl').value;res=res.filter(m=>[...gsel].filter(g=>g>0).every(g=>(m.genre_ids||[]).includes(g))&&(!l||m.original_language===l)&&(!$('#fr').value||m.vote_average>=+$('#fr').value))}
+    const filtered=mode==='search'&&(gsel.size||arOnly||$('#fl').value||$('#fr').value);
+    total=d.total_results;
+    $('#grid').querySelector('.note')?.remove();
+    $('#grid').insertAdjacentHTML('beforeend',res.map(m=>card(m,K)).join(''));
+    const hasMore=page<Math.min(d.total_pages,500);$('#more').hidden=!hasMore;
+    const gn=[...gsel].map(id=>genres.find(g=>g.id===id)?.name).filter(Boolean);
+    $('#meta').innerHTML=`<span>${filtered?AR($('#grid').children.length)+' نتيجة مطابقة من أول '+AR(Math.min(page*20,total))+' نتيجة بحث':AR(total)+' نتيجة'}${gn.length?' تجمع: '+esc(gn.join(' + ')):''}${person?(TV()?' — مسلسلات ':' — أفلام ')+esc(person.name)+` <button class="btn" id="clrp" style="min-height:32px">إلغاء</button>`:''}</span><span>${mode==='search'?'بحث بالاسم: فلتر الأصوات والترتيب و«رومانسي/بالغين» لا تعمل هنا':'تصفح'}</span>`;
+    if(!$('#grid').children.length)$('#grid').innerHTML=`<p class="note">${hasMore?'لا نتائج مطابقة في هذه الصفحة — اضغط «عرض المزيد» للبحث في التالية.':'لا توجد نتائج.'}</p>`;
+  }catch(e){fail(e)}
+}
+async function findPerson(q){
+  const my_=seq;
+  try{const d=await api('/search/person',{query:q});if(my_!==seq)return;
+    $('#more').hidden=true;$('#meta').textContent='اختر الشخص:';
+    $('#grid').innerHTML=d.results.slice(0,20).map(p=>`<button class="pcard" data-person="${p.id}" data-name="${esc(p.name)}"><div class="pimg">${p.profile_path?`<img loading="lazy" alt="" src="${IMG}w342${esc(p.profile_path)}">`:esc(p.name)}</div><h3>${esc(p.name)}</h3><p>${esc(p.known_for_department||'')}</p></button>`).join('')||'<p class="note">لا يوجد شخص بهذا الاسم.</p>';
+  }catch(e){fail(e)}
+}
+async function trakt(path,opt={}){
+  const h={'Content-Type':'application/json','trakt-api-version':'2','trakt-api-key':TR.id};
+  if(TR.tok)h.Authorization='Bearer '+TR.tok;
+  const r=await fetch('https://api.trakt.tv'+path,{...opt,headers:h});
+  if(r.status===401||r.status===403)throw new Error('TKEY');
+  if(r.status===404)throw new Error('TUSER');
+  if(!r.ok)throw new Error('Trakt HTTP '+r.status);
+  return r.status===204?null:r.json();
+}
+const who=()=>TR.tok?'me':encodeURIComponent(TR.user);
+async function loadWatched(k){
+  const d=await trakt(`/users/${who()}/watched/${k==='tv'?'shows':'movies'}?extended=noseasons`);
+  const key=k==='tv'?'show':'movie';tWatched[k]=new Set((d||[]).map(x=>x[key]?.ids?.tmdb).filter(Boolean));return d;
+}
+function tfail(e){
+  let t;
+  if(e.message==='TKEY'){if(TR.tok){TR.tok='';saveTR();t='انتهت جلسة الدخول في Trakt، سجّل الدخول مرة ثانية.'}else t='Trakt رفض الطلب: إما Client ID غير صحيح، أو ملفك خاص (سجّل الدخول من «ملفك خاص؟»).'}
+  else if(e.message==='TUSER')t='اسم المستخدم غير موجود في Trakt.';
+  else if(e instanceof TypeError)t='تعذّر الاتصال بـ Trakt. تأكد أن عنوان هذه الصفحة ('+location.origin+') مضاف في Allowed origins في تطبيقك على Trakt.';
+  else t='خطأ من Trakt: '+e.message;
+  $('#terr').textContent=t;$('#traktbox').hidden=false;$('#meta').textContent=t;
+}
+async function runTrakt(){
+  const my_=seq;$('#more').hidden=true;
+  if(!trOK()){$('#traktbox').hidden=false;$('#meta').textContent='اربط حساب Trakt أولًا.';return}
+  $('#meta').textContent='جاري التحميل من Trakt…';
+  try{
+    const key=TV()?'show':'movie';
+    await refreshTok();
+    const d=tlist==='watched'?await loadWatched(K):await trakt(`/users/${who()}/watchlist/${TV()?'shows':'movies'}/added`);
+    if(my_!==seq)return;
+    tItems=(d||[]).map(x=>({o:x[key],at:x.last_watched_at||x.listed_at,plays:x.plays})).filter(x=>x.o);
+    tItems.sort((a,b)=>(b.at||'').localeCompare(a.at||''));
+    tShown=0;$('#grid').innerHTML='';
+    $('#meta').innerHTML=`<span>Trakt — <select id="tls" aria-label="قائمة Trakt" style="min-height:34px"><option value="watched">شاهدته</option><option value="watchlist">قائمة المشاهدة</option></select> ${AR(tItems.length)} ${TV()?'مسلسل':'فيلم'}</span><span>الفلاتر لا تُطبَّق هنا · <button class="btn" id="tset" type="button" style="min-height:32px">إعدادات Trakt</button></span>`;
+    $('#tls').value=tlist;
+    if(!tItems.length){$('#grid').innerHTML='<p class="note">القائمة فارغة.</p>';return}
+    await moreTrakt();
+  }catch(e){if(my_===seq)tfail(e)}
+}
+async function moreTrakt(){
+  const my_=seq,part=tItems.slice(tShown,tShown+40);tShown+=part.length;
+  const dt=s=>s?new Date(s).toLocaleDateString('ar-EG',{year:'numeric',month:'short',day:'numeric'}):'';
+  const html=await Promise.all(part.map(async x=>{
+    const id=x.o.ids?.tmdb,ex=`<br>${x.plays?AR(x.plays)+' مشاهدة · ':''}${esc(dt(x.at))}`;
+    let m=null;if(id){try{m=await api((TV()?'/tv/':'/movie/')+id)}catch(e){}}
+    return m?card(m,K,ex):`<div class="pcard" style="cursor:default">${poster({title:x.o.title})}<h3>${esc(x.o.title)}</h3><p>${esc(x.o.year||'—')}${ex}</p></div>`;
+  }));
+  if(my_!==seq)return;
+  $('#grid').insertAdjacentHTML('beforeend',html.join(''));$('#more').hidden=tShown>=tItems.length;
+}
+function setTrakt(on){traktOnly=on;if(on){myOnly=false;$('#mylist').style.background='transparent'}$('#trk').style.background=on?'#e2384f':'transparent';run()}
+function showTbox(){$('#tid').value=TR.id||'';$('#tuser').value=TR.user||'';$('#tredir').value=REDIR;$('#terr').textContent='';$('#tcode').textContent=TR.tok?'مسجّل الدخول ✓':'';$('#traktbox').hidden=false;$('#traktbox').scrollIntoView()}
+const REDIR=location.origin+location.pathname;
+const b64u=buf=>btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+async function pkceLogin(){
+  TR.id=$('#tid').value.trim()||TR.id;$('#terr').textContent='';
+  if(!TR.id){$('#terr').textContent='اكتب Client ID.';return}
+  if(!crypto?.subtle){$('#terr').textContent='تسجيل الدخول يحتاج الصفحة تكون على رابط https.';return}
+  saveTR();
+  const ver=b64u(crypto.getRandomValues(new Uint8Array(32))),state=b64u(crypto.getRandomValues(new Uint8Array(16)));
+  const ch=b64u(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(ver)));
+  try{sessionStorage.setItem('trakt-pkce',JSON.stringify({ver,state}))}catch(e){$('#terr').textContent='المتصفح يمنع التخزين المؤقت، فما يمديني أكمل تسجيل الدخول.';return}
+  const u=new URL('https://trakt.tv/oauth/authorize');
+  for(const[k,v]of Object.entries({response_type:'code',client_id:TR.id,redirect_uri:REDIR,state,code_challenge:ch,code_challenge_method:'S256'}))u.searchParams.set(k,v);
+  location.href=u.href;
+}
+async function pkceReturn(){
+  const q=new URLSearchParams(location.search);
+  if(!q.has('code')&&!q.has('error'))return false;
+  history.replaceState(null,'',REDIR);
+  let sv=null;try{sv=JSON.parse(sessionStorage.getItem('trakt-pkce')||'null');sessionStorage.removeItem('trakt-pkce')}catch(e){}
+  showTbox();
+  if(q.has('error')){$('#terr').textContent='ألغيت تسجيل الدخول في Trakt.';return true}
+  if(!sv||sv.state!==q.get('state')){$('#terr').textContent='رجوع غير متوقع من Trakt، حاول تسجيل الدخول مرة ثانية.';return true}
+  $('#tcode').textContent='جاري إكمال تسجيل الدخول…';
+  try{
+    const r=await fetch('https://api.trakt.tv/oauth/token',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:q.get('code'),client_id:TR.id,redirect_uri:REDIR,grant_type:'authorization_code',code_verifier:sv.ver})});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const j=await r.json();TR.tok=j.access_token;TR.ref=j.refresh_token;TR.exp=Date.now()+(j.expires_in||0)*1000;saveTR();
+    $('#tcode').textContent='تم تسجيل الدخول ✓';$('#traktbox').hidden=true;return 'ok';
+  }catch(e){tfail(e instanceof TypeError?e:new Error(e.message));return true}
+}
+async function refreshTok(){
+  if(!TR.ref||!TR.exp||Date.now()<TR.exp-864e5)return;
+  try{const r=await fetch('https://api.trakt.tv/oauth/token',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({refresh_token:TR.ref,client_id:TR.id,redirect_uri:REDIR,grant_type:'refresh_token'})});
+    if(r.ok){const j=await r.json();TR.tok=j.access_token;TR.ref=j.refresh_token;TR.exp=Date.now()+(j.expires_in||0)*1000;saveTR()}}catch(e){}
+}
+const money=n=>n>=1e6?'$'+(n/1e6).toLocaleString('ar-EG',{maximumFractionDigits:1})+' مليون':'$'+AR(n);
+function links(m,k){
+  const tv=k==='tv',nm=OT(m)||T(m),t=encodeURIComponent(nm),y=yr(m),ty=encodeURIComponent(nm+(y?' '+y:'')),ids=m.external_ids||{};
+  const u=(n,h)=>`<a href="${esc(h)}" target="_blank" rel="noopener">${n}</a>`,rq=x=>encodeURIComponent('"'+nm+'"'+(x||''));
+  const imdb=ids.imdb_id?u('IMDb',`https://www.imdb.com/title/${encodeURIComponent(ids.imdb_id)}/`):u('IMDb (بحث)',`https://www.imdb.com/find/?s=tt&q=${ty}`);
+  const wd=ids.wikidata_id?u('Wikidata',`https://www.wikidata.org/wiki/${encodeURIComponent(ids.wikidata_id)}`):u('Wikidata (بحث)',`https://www.wikidata.org/w/index.php?search=${ty}`);
+  const asia=['ko','ja','zh','cn','th','tl','id'].includes(m.original_language);
+  const G=tv?[
+   ['قواعد بيانات المسلسلات',[u('TMDB',`https://www.themoviedb.org/tv/${m.id}`),imdb,u('Trakt',`https://trakt.tv/search/tmdb/${m.id}?id_type=show`),ids.tvdb_id?u('TheTVDB',`https://thetvdb.com/dereferrer/series/${encodeURIComponent(ids.tvdb_id)}`):u('TheTVDB (بحث)',`https://thetvdb.com/search?query=${t}`),u('TVmaze',`https://www.tvmaze.com/search?q=${t}`),wd]],
+   ['الموسوعات والنقد',[u('ويكيبيديا العربية',`https://ar.wikipedia.org/w/index.php?search=${encodeURIComponent(T(m))}`),u('Wikipedia',`https://en.wikipedia.org/w/index.php?search=${t}+TV+series`),u('Rotten Tomatoes',`https://www.rottentomatoes.com/search?search=${t}`),u('Metacritic',`https://www.metacritic.com/search/${t}/?category=1`)]],
+   ['الأرشفة والمشاهدة',[u('JustWatch',`https://www.justwatch.com/sa/search?q=${t}`),u('أرشيف الإنترنت',`https://archive.org/search?query=${t}&mediatype=movies`),u('نسخة محفوظة (Wayback)',`https://web.archive.org/web/*/themoviedb.org/tv/${m.id}*`)]],
+   ['نقاشات الجمهور',[u('Reddit (كل النقاشات)',`https://www.reddit.com/search/?q=${rq()}`),u('Reddit r/television',`https://www.reddit.com/r/television/search/?q=${rq()}&restrict_sr=1`),u('Reddit: شرح النهاية',`https://www.reddit.com/search/?q=${encodeURIComponent(nm+' ending explained')}`)]],
+   ['مواقع إقليمية',[u('السينما.كوم elCinema',`https://elcinema.com/search/?s=${encodeURIComponent(T(m))}`),asia?u('MyDramaList',`https://mydramalist.com/search?q=${t}`):u('AlloCiné',`https://www.allocine.fr/rechercher/?q=${t}`),m.original_language==='ja'?u('MyAnimeList',`https://myanimelist.net/anime.php?q=${t}`):u('Kinopoisk',`https://www.kinopoisk.ru/index.php?kp_query=${t}`),u('Douban',`https://search.douban.com/movie/subject_search?search_text=${t}`)]]
+  ]:[
+   ['قواعد بيانات الأفلام',[u('TMDB',`https://www.themoviedb.org/movie/${m.id}`),imdb,u('Letterboxd',`https://letterboxd.com/tmdb/${m.id}/`),u('Trakt',`https://trakt.tv/search/tmdb/${m.id}?id_type=movie`),wd]],
+   ['الموسوعات والنقد',[u('ويكيبيديا العربية',`https://ar.wikipedia.org/w/index.php?search=${encodeURIComponent(T(m))}`),u('Wikipedia',`https://en.wikipedia.org/w/index.php?search=${ty}+film`),u('Rotten Tomatoes',`https://www.rottentomatoes.com/search?search=${t}`),u('Metacritic',`https://www.metacritic.com/search/${t}/?category=2`)]],
+   ['الأرشفة والمشاهدة',[u('أرشيف الإنترنت',`https://archive.org/search?query=${ty}&mediatype=movies`),u('JustWatch',`https://www.justwatch.com/sa/search?q=${t}`),u('نسخة محفوظة (Wayback)',`https://web.archive.org/web/*/themoviedb.org/movie/${m.id}*`)]],
+   ['نقاشات الجمهور',[u('Reddit (كل النقاشات)',`https://www.reddit.com/search/?q=${rq(y?' '+y:'')}`),u('Reddit r/movies',`https://www.reddit.com/r/movies/search/?q=${rq()}&restrict_sr=1`),u('Reddit: شرح النهاية',`https://www.reddit.com/search/?q=${encodeURIComponent(nm+' ending explained')}`)]],
+   ['مواقع إقليمية',[u('السينما.كوم elCinema',`https://elcinema.com/search/?s=${encodeURIComponent(T(m))}`),u('MUBI',`https://mubi.com/search/films?query=${t}`),u('AlloCiné',`https://www.allocine.fr/rechercher/?q=${t}`),u('Kinopoisk',`https://www.kinopoisk.ru/index.php?kp_query=${t}`),u('Douban',`https://search.douban.com/movie/subject_search?search_text=${t}`)]]
+  ];
+  return G.map(([h,a])=>`<div><h4>${h}</h4>${a.join('')}</div>`).join('');
+}
+let trP=null;
+async function arabize(m,k,me){
+  const src=m.overview_en,ck='ar-ov:'+k+m.id,box=$('#ovx');
+  const show=(t,lab)=>{if(me!==oseq)return;$('#ov').textContent=t;box.innerHTML=`<details style="font-size:13px;color:var(--mute);margin-top:6px"><summary style="cursor:pointer">${lab} — اعرض القصة الأصلية</summary><p dir="auto" style="margin:4px 0 0"></p></details>`;box.querySelector('p').textContent=src};
+  const c=st.get(ck);if(c)return show(c,'ترجمة آلية');
+  const gt=`https://translate.google.com/?sl=auto&tl=ar&op=translate&text=${encodeURIComponent(src)}`;
+  if('Translator' in self){
+    try{
+      const av=await Promise.race([self.Translator.availability({sourceLanguage:'en',targetLanguage:'ar'}),new Promise(r=>setTimeout(()=>r('unavailable'),3000))]);
+      if(av==='unavailable')throw 0;
+      $('#ov').textContent='جاري ترجمة القصة إلى العربية…';
+      if(!trP)trP=self.Translator.create({sourceLanguage:'en',targetLanguage:'ar'});
+      const t=await Promise.race([(await trP).translate(src),new Promise((_,j)=>setTimeout(()=>j(0),20000))]);if(t){st.set(ck,t);return show(t,'ترجمة آلية من المتصفح')}
+    }catch(e){trP=null}
+  }
+  if(me!==oseq)return;
+  $('#ov').textContent=src;box.innerHTML=`<a class="btn" style="display:inline-flex;align-items:center;text-decoration:none;margin-top:8px" target="_blank" rel="noopener" href="${esc(gt)}">ترجم القصة إلى العربية (Google)</a>`;
+}
+const STA={'Returning Series':'مستمر','Ended':'انتهى','Canceled':'أُلغي','In Production':'قيد الإنتاج','Planned':'مخطط له','Pilot':'حلقة تجريبية'};
+async function open(k,id){
+  const me=++oseq;const dl=$('#dlg'),tv=k==='tv';$('#dbody').innerHTML='<p class="note">جاري التحميل…</p>';if(!dl.open)dl.showModal();
+  try{
+    const path=(tv?'/tv/':'/movie/')+id;
+    let m=await api(path,{append_to_response:(tv?'aggregate_credits':'credits')+',recommendations,external_ids,videos,watch/providers',include_video_language:'ar,en'});
+    if(me!==oseq)return;
+    if(!m.overview){try{const en=await api(path,{language:'en'});m.overview_en=en.overview}catch(e){}}
+    if(me!==oseq)return;
+    m.k=k;cur=m;const inMy=my.includes(mkey(k,m.id));
+    const people=tv?(m.created_by||[]).map(c=>c.name):(m.credits?.crew||[]).filter(c=>c.job==='Director').map(c=>c.name);
+    const cast=tv?(m.aggregate_credits?.cast||[]).map(c=>({...c,character:c.roles?.[0]?.character})):(m.credits?.cast||[]);
+    const vids=m.videos?.results||[];const tr=vids.find(v=>v.site==='YouTube'&&v.type==='Trailer')||vids.find(v=>v.site==='YouTube');
+    const pv=m['watch/providers']?.results?.SA||m['watch/providers']?.results?.AE;
+    const provs=pv?[...(pv.flatrate||[]),...(pv.rent||[]),...(pv.buy||[])].filter((p,i,a)=>a.findIndex(x=>x.provider_id===p.provider_id)===i):[];
+    const ly=(m.last_air_date||'').slice(0,4);
+    const facts=tv?`<div><b>${esc(yr(m)||'—')}${ly&&ly!==yr(m)&&m.status!=='Returning Series'?'–'+esc(ly):m.status==='Returning Series'?'–':''}</b>سنوات العرض</div><div><b>${AR(m.number_of_seasons)}</b>مواسم · ${AR(m.number_of_episodes)} حلقة</div><div><b class="rate">${m.vote_count?(+m.vote_average).toFixed(1):'—'}</b>من ${AR(m.vote_count)} صوت</div><div><b>${esc(STA[m.status]||m.status||'—')}</b>الحالة</div>${m.episode_run_time?.[0]?`<div><b>${AR(m.episode_run_time[0])} د</b>مدة الحلقة</div>`:''}`
+      :`<div><b>${esc(yr(m)||'—')}</b>السنة</div><div><b>${m.runtime?AR(m.runtime)+' د':'—'}</b>المدة</div><div><b class="rate">${m.vote_count?(+m.vote_average).toFixed(1):'—'}</b>من ${AR(m.vote_count)} صوت</div>${m.budget?`<div><b>${esc(money(m.budget))}</b>الميزانية</div>`:''}${m.revenue?`<div><b>${esc(money(m.revenue))}</b>الإيرادات</div>`:''}`;
+    const nets=tv&&m.networks?.length?`<p style="margin:4px 0 0">القناة/المنصة: ${esc(m.networks.map(n=>n.name).join('، '))}</p>`:'';
+    const seasons=tv&&m.seasons?.length?`<div class="sec"><h3>المواسم</h3><div class="sim">${m.seasons.map(se=>`<div style="width:110px;flex:none;font-size:13px">${poster({poster_path:se.poster_path||m.poster_path,title:se.name},'w185')}<b style="display:block;margin-top:4px">${esc(se.name)}</b><span style="color:var(--mute)">${AR(se.episode_count)} حلقة${se.air_date?' · '+esc(se.air_date.slice(0,4)):''}</span></div>`).join('')}</div></div>`:'';
+    $('#dbody').innerHTML=`<button class="x" id="cl" aria-label="إغلاق">×</button>
+    <div class="bd" style="${m.backdrop_path?`background-image:url('${IMG}w1280${esc(m.backdrop_path)}')`:''}"></div>
+    <div class="dh">${poster(m,'w500')}<div>
+      <h2>${esc(T(m))}</h2>${OT(m)&&OT(m)!==T(m)?`<p class="orig">${esc(OT(m))}</p>`:''}
+      ${m.tagline?`<p class="orig"><i>${esc(m.tagline)}</i></p>`:''}
+      <div class="chips"><span>${tv?'مسلسل':'فيلم'}</span>${tWatched[k]?.has(m.id)?'<span style="border-color:var(--gold);color:var(--gold)">✓ شاهدته (Trakt)</span>':''}${(m.genres||[]).map(g=>`<span>${esc(g.name)}</span>`).join('')}<span>${esc(LA[m.original_language]||m.original_language)}</span></div>
+      <div class="facts">${facts}</div>
+      ${people.length?`<p style="margin:0">${tv?'من إنشاء':'إخراج'}: ${esc(people.join('، '))}</p>`:''}${nets}
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn ${inMy?'on':''}" id="tm">${inMy?'✓ في قائمتي':'+ أضف إلى قائمتي'}</button>${tr?`<a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${esc(tr.key)}">▶ الإعلان</a>`:''}</div>
+    </div></div>
+    <div class="sec"><p dir="auto" id="ov" style="margin:0">${esc(m.overview||m.overview_en||'لا يوجد ملخص.')}</p><div id="ovx"></div></div>
+    ${provs.length?`<div class="sec"><h3>متاح للمشاهدة في السعودية/الإمارات</h3><div class="prov">${provs.map(p=>`<a href="${esc(pv.link)}" target="_blank" rel="noopener" title="${esc(p.provider_name)}"><img alt="${esc(p.provider_name)}" src="${IMG}w92${esc(p.logo_path)}"></a>`).join('')}</div></div>`:''}
+    ${seasons}
+    ${cast.length?`<div class="sec"><h3>طاقم التمثيل</h3><div class="cast">${cast.slice(0,15).map(c=>`<button data-person="${c.id}" data-name="${esc(c.name)}"><div class="ph">${c.profile_path?`<img loading="lazy" alt="" src="${IMG}w185${esc(c.profile_path)}">`:''}</div><b>${esc(c.name)}</b><small>${esc(c.character||'')}</small></button>`).join('')}</div></div>`:''}
+    <div class="sec"><h3>افتحه في المواقع الأخرى</h3><div class="links">${links(m,k)}</div></div>
+    ${m.recommendations?.results?.length?`<div class="sec"><h3>${tv?'مسلسلات':'أفلام'} مشابهة</h3><div class="sim">${m.recommendations.results.slice(0,14).map(r=>card(r,k)).join('')}</div></div>`:''}`;
+    $('#dlg').scrollTop=0;
+    if(!m.overview&&m.overview_en)arabize(m,k,me);
+  }catch(e){if(me!==oseq)return;$('#dbody').innerHTML='<button class="x" id="cl">×</button><p class="note">تعذّر التحميل.</p>';if(e.message==='KEY')fail(e)}
+}
+
+let tmr;
+$('#q').addEventListener('input',()=>{clearTimeout(tmr);person=null;tmr=setTimeout(run,400)});
+$('#sf').addEventListener('submit',e=>{e.preventDefault();person=null;run()});
+$('#mode').addEventListener('change',()=>{person=null;if($('#q').value.trim())run()});
+['#fl','#fy','#fr','#fv','#fs'].forEach(s=>$(s).addEventListener('change',run));
+$('#fa').addEventListener('click',()=>{arOnly=!arOnly;$('#fa').classList.toggle('on',arOnly);run()});
+$('#reset').addEventListener('click',()=>{$('#q').value='';['#fl','#fy','#fr'].forEach(s=>$(s).value='');$('#fv').value='0';$('#fs').value='popularity.desc';gsel.clear();person=null;arOnly=myOnly=traktOnly=false;$('#trk').style.background='transparent';$$('.btn.on').forEach(b=>b.classList.remove('on'));$$('#gch .btn').forEach(b=>b.setAttribute('aria-pressed','false'));$('#mylist').style.background='transparent';run()});
+$('#more').addEventListener('click',()=>{if(traktOnly)moreTrakt();else{page++;load()}});
+$('#trk').addEventListener('click',()=>{if(!trOK()){showTbox();return}setTrakt(!traktOnly)});
+$('#tf').addEventListener('submit',e=>{e.preventDefault();TR.id=$('#tid').value.trim();TR.user=$('#tuser').value.trim();if(!TR.id){$('#terr').textContent='اكتب Client ID.';return}if(!TR.user&&!TR.tok){$('#terr').textContent='اكتب اسم المستخدم، أو سجّل الدخول.';return}saveTR();$('#terr').textContent='';$('#traktbox').hidden=true;setTrakt(true)});
+$('#tlogin').addEventListener('click',pkceLogin);
+$('#tout').addEventListener('click',()=>{TR={};try{localStorage.removeItem('trakt-cfg')}catch(e){}for(const k in tWatched)delete tWatched[k];$('#traktbox').hidden=true;setTrakt(false)});
+document.addEventListener('change',e=>{if(e.target.id==='tls'){tlist=e.target.value;run()}});
+$('#mylist').addEventListener('click',()=>{myOnly=!myOnly;traktOnly=false;$('#trk').style.background='transparent';$('#mylist').style.background=myOnly?'#e2384f':'transparent';run()});
+$('#chkey').addEventListener('click',()=>{$('#kin').value='';$('#kerr').textContent='';$('#keybox').hidden=false;$('#keybox').scrollIntoView()});
+$('#kf').addEventListener('submit',e=>{e.preventDefault();KEY=$('#kin').value.trim();if(!KEY)return;st.set('tmdb-key',KEY);$('#kerr').textContent='';start()});
+document.addEventListener('click',e=>{
+  const g=e.target.closest('#gch .btn');if(g){const id=+g.dataset.g;gsel.has(id)?gsel.delete(id):gsel.add(id);g.classList.toggle('on',gsel.has(id));g.setAttribute('aria-pressed',gsel.has(id));run();return}
+  const pp=e.target.closest('[data-person]');if(pp){person={id:+pp.dataset.person,name:pp.dataset.name};if($('#dlg').open)$('#dlg').close();if(!TV())$('#fs').value='primary_release_date.desc';mode='discover';page=1;$('#grid').innerHTML='';load();window.scrollTo({top:$('main').offsetTop-60});return}
+  const c=e.target.closest('.pcard[data-id]');if(c){open(c.dataset.k||K,+c.dataset.id);return}
+  if(e.target.id==='tset'){showTbox();return}
+  if(e.target.id==='clrp'){person=null;run();return}
+  if(e.target.id==='cl'){$('#dlg').close();return}
+  if(e.target.id==='tm'&&cur){const mk=mkey(cur.k,cur.id),i=my.indexOf(mk);if(i<0)my.push(mk);else my.splice(i,1);saveMy();e.target.classList.toggle('on',i<0);e.target.textContent=i<0?'✓ في قائمتي':'+ أضف إلى قائمتي'}
+});
+$('#dlg').addEventListener('click',e=>{if(e.target===$('#dlg'))$('#dlg').close()});
+$$('.kt').forEach(b=>b.addEventListener('click',()=>{if(K===b.dataset.k)return;K=b.dataset.k;$$('.kt').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});person=null;myOnly=false;$('#mylist').style.background='transparent';start()}));
+(async()=>{const r=await pkceReturn();if(r==='ok')traktOnly=true,$('#trk').style.background='#e2384f';start()})();
+}
+</script>
+</body>
+</html>
